@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ledger-mcp
+    runtime: python
+    plan: starter          # "free" also works, but see the disk note in README
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    envVars:
+      - key: LEDGER_DB
+        value: /var/data/ledger.db
+      - key: PYTHON_VERSION
+        value: "3.11"
+    disk:                  # remove this whole block if using the free plan
+      name: ledger-data
+      mountPath: /var/data
+      sizeGB: 1
